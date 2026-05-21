@@ -1171,4 +1171,36 @@ class BooleanUtilsTest extends AbstractLangTest {
                 BooleanUtils.xor(new boolean[] { true, true, true }),
                 "true ^ true ^ true");
     }
+
+    @Test
+    void test_isBooleanSuperSpecial_true() {
+        assertTrue(BooleanUtils.isBooleanSuperSpecial("true"));
+        assertTrue(BooleanUtils.isBooleanSuperSpecial("TRUE"));
+        assertTrue(BooleanUtils.isBooleanSuperSpecial("True"));
+        assertTrue(BooleanUtils.isBooleanSuperSpecial("tRuE"));
+        assertTrue(BooleanUtils.isBooleanSuperSpecial("1"));
+    }
+
+    @Test
+    void test_isBooleanSuperSpecial_false() {
+        assertFalse(BooleanUtils.isBooleanSuperSpecial("false"));
+        assertFalse(BooleanUtils.isBooleanSuperSpecial("FALSE"));
+        assertFalse(BooleanUtils.isBooleanSuperSpecial("False"));
+        assertFalse(BooleanUtils.isBooleanSuperSpecial("fAlSe"));
+        assertFalse(BooleanUtils.isBooleanSuperSpecial("null"));
+        assertFalse(BooleanUtils.isBooleanSuperSpecial("NULL"));
+        assertFalse(BooleanUtils.isBooleanSuperSpecial("Null"));
+        assertFalse(BooleanUtils.isBooleanSuperSpecial("0"));
+    }
+
+    @Test
+    void test_isBooleanSuperSpecial_invalidInput() {
+        assertIllegalArgumentException(() -> BooleanUtils.isBooleanSuperSpecial("yes"));
+        assertIllegalArgumentException(() -> BooleanUtils.isBooleanSuperSpecial("no"));
+        assertIllegalArgumentException(() -> BooleanUtils.isBooleanSuperSpecial("on"));
+        assertIllegalArgumentException(() -> BooleanUtils.isBooleanSuperSpecial("off"));
+        assertIllegalArgumentException(() -> BooleanUtils.isBooleanSuperSpecial("abc"));
+        assertIllegalArgumentException(() -> BooleanUtils.isBooleanSuperSpecial(""));
+        assertIllegalArgumentException(() -> BooleanUtils.isBooleanSuperSpecial(null));
+    }
 }

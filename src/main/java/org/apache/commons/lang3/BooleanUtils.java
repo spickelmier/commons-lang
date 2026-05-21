@@ -191,6 +191,39 @@ public class BooleanUtils {
     }
 
     /**
+     * Checks if a String value represents a special boolean.
+     *
+     * <p>Returns {@code true} if the value is "true" (case-insensitive) or "1".
+     * Returns {@code false} if the value is "false" (case-insensitive), "null" (case-insensitive), or "0".
+     * Throws {@link IllegalArgumentException} for all other inputs.</p>
+     *
+     * <pre>
+     *   BooleanUtils.isBooleanSuperSpecial("true")  = true
+     *   BooleanUtils.isBooleanSuperSpecial("TRUE")  = true
+     *   BooleanUtils.isBooleanSuperSpecial("True")  = true
+     *   BooleanUtils.isBooleanSuperSpecial("1")     = true
+     *   BooleanUtils.isBooleanSuperSpecial("false") = false
+     *   BooleanUtils.isBooleanSuperSpecial("FALSE") = false
+     *   BooleanUtils.isBooleanSuperSpecial("null")  = false
+     *   BooleanUtils.isBooleanSuperSpecial("NULL")  = false
+     *   BooleanUtils.isBooleanSuperSpecial("0")     = false
+     * </pre>
+     *
+     * @param str  the String to check
+     * @return {@code true} if "true" (case-insensitive) or "1", {@code false} if "false" or "null" (case-insensitive) or "0"
+     * @throws IllegalArgumentException if the String does not match any expected value
+     */
+    public static boolean isBooleanSuperSpecial(final String str) {
+        if ("true".equalsIgnoreCase(str) || "1".equals(str)) {
+            return true;
+        }
+        if ("false".equalsIgnoreCase(str) || "null".equalsIgnoreCase(str) || "0".equals(str)) {
+            return false;
+        }
+        throw new IllegalArgumentException("The String did not match any expected boolean value: " + str);
+    }
+
+    /**
      * Checks if a {@link Boolean} value is <em>not</em> {@code false},
      * handling {@code null} by returning {@code true}.
      *
