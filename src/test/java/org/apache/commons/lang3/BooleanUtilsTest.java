@@ -1171,4 +1171,34 @@ class BooleanUtilsTest extends AbstractLangTest {
                 BooleanUtils.xor(new boolean[] { true, true, true }),
                 "true ^ true ^ true");
     }
+
+    @Test
+    void test_toBooleanStrict_String() {
+        assertTrue(BooleanUtils.toBooleanStrict("true"));
+        assertTrue(BooleanUtils.toBooleanStrict("TRUE"));
+        assertTrue(BooleanUtils.toBooleanStrict("True"));
+        assertTrue(BooleanUtils.toBooleanStrict("tRuE"));
+        assertTrue(BooleanUtils.toBooleanStrict("1"));
+        assertFalse(BooleanUtils.toBooleanStrict("false"));
+        assertFalse(BooleanUtils.toBooleanStrict("FALSE"));
+        assertFalse(BooleanUtils.toBooleanStrict("False"));
+        assertFalse(BooleanUtils.toBooleanStrict("fAlSe"));
+        assertFalse(BooleanUtils.toBooleanStrict("0"));
+    }
+
+    @Test
+    void test_toBooleanStrict_String_nullValue() {
+        assertIllegalArgumentException(() -> BooleanUtils.toBooleanStrict(null));
+    }
+
+    @Test
+    void test_toBooleanStrict_String_noMatch() {
+        assertIllegalArgumentException(() -> BooleanUtils.toBooleanStrict("yes"));
+        assertIllegalArgumentException(() -> BooleanUtils.toBooleanStrict("no"));
+        assertIllegalArgumentException(() -> BooleanUtils.toBooleanStrict("on"));
+        assertIllegalArgumentException(() -> BooleanUtils.toBooleanStrict("off"));
+        assertIllegalArgumentException(() -> BooleanUtils.toBooleanStrict(""));
+        assertIllegalArgumentException(() -> BooleanUtils.toBooleanStrict("abc"));
+        assertIllegalArgumentException(() -> BooleanUtils.toBooleanStrict("2"));
+    }
 }
