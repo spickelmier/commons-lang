@@ -516,6 +516,84 @@ public class BooleanUtils {
     }
 
     /**
+     * Converts a String to a boolean using a strict set of recognized values.
+     *
+     * <p>Returns {@code true} if the input is {@code "true"} (case insensitive) or {@code "1"}.
+     * Returns {@code false} if the input is {@code "false"} (case insensitive) or {@code "0"}.</p>
+     *
+     * <p>Throws an {@link IllegalArgumentException} if the input does not match
+     * any of the recognized values, including if the input is {@code null}.</p>
+     *
+     * <pre>
+     *   BooleanUtils.toBooleanStrict("true")  = true
+     *   BooleanUtils.toBooleanStrict("TRUE")  = true
+     *   BooleanUtils.toBooleanStrict("True")  = true
+     *   BooleanUtils.toBooleanStrict("1")     = true
+     *   BooleanUtils.toBooleanStrict("false") = false
+     *   BooleanUtils.toBooleanStrict("FALSE") = false
+     *   BooleanUtils.toBooleanStrict("False") = false
+     *   BooleanUtils.toBooleanStrict("0")     = false
+     *   BooleanUtils.toBooleanStrict(null)    throws IllegalArgumentException
+     *   BooleanUtils.toBooleanStrict("yes")   throws IllegalArgumentException
+     *   BooleanUtils.toBooleanStrict("on")    throws IllegalArgumentException
+     * </pre>
+     *
+     * @param str  the String to check
+     * @return the boolean value of the string
+     * @throws IllegalArgumentException if the String does not match {@code "true"}, {@code "false"},
+     *  {@code "1"}, or {@code "0"}
+     * @since 3.16.0
+     */
+    public static boolean toBooleanStrict(final String str) {
+        if (str == null) {
+            throw new IllegalArgumentException("The String did not match any recognized boolean value");
+        }
+        switch (str.length()) {
+            case 1: {
+                final char ch0 = str.charAt(0);
+                if (ch0 == '1') {
+                    return true;
+                }
+                if (ch0 == '0') {
+                    return false;
+                }
+                break;
+            }
+            case 4: {
+                final char ch0 = str.charAt(0);
+                final char ch1 = str.charAt(1);
+                final char ch2 = str.charAt(2);
+                final char ch3 = str.charAt(3);
+                if ((ch0 == 't' || ch0 == 'T') &&
+                    (ch1 == 'r' || ch1 == 'R') &&
+                    (ch2 == 'u' || ch2 == 'U') &&
+                    (ch3 == 'e' || ch3 == 'E')) {
+                    return true;
+                }
+                break;
+            }
+            case 5: {
+                final char ch0 = str.charAt(0);
+                final char ch1 = str.charAt(1);
+                final char ch2 = str.charAt(2);
+                final char ch3 = str.charAt(3);
+                final char ch4 = str.charAt(4);
+                if ((ch0 == 'f' || ch0 == 'F') &&
+                    (ch1 == 'a' || ch1 == 'A') &&
+                    (ch2 == 'l' || ch2 == 'L') &&
+                    (ch3 == 's' || ch3 == 'S') &&
+                    (ch4 == 'e' || ch4 == 'E')) {
+                    return false;
+                }
+                break;
+            }
+            default:
+                break;
+        }
+        throw new IllegalArgumentException("The String did not match any recognized boolean value");
+    }
+
+    /**
      * Converts a String to a Boolean throwing an exception if no match found.
      *
      * <pre>
