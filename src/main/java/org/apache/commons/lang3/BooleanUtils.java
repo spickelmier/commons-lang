@@ -516,6 +516,38 @@ public class BooleanUtils {
     }
 
     /**
+     * Converts a String to a boolean, supporting the values {@code "true"} (case-insensitive)
+     * and {@code "1"} for {@code true}, and {@code "false"} (case-insensitive) and {@code "0"}
+     * for {@code false}.
+     *
+     * <pre>
+     *   BooleanUtils.toBooleanStrict("true")  = true
+     *   BooleanUtils.toBooleanStrict("TRUE")  = true
+     *   BooleanUtils.toBooleanStrict("True")  = true
+     *   BooleanUtils.toBooleanStrict("1")     = true
+     *   BooleanUtils.toBooleanStrict("false") = false
+     *   BooleanUtils.toBooleanStrict("FALSE") = false
+     *   BooleanUtils.toBooleanStrict("False") = false
+     *   BooleanUtils.toBooleanStrict("0")     = false
+     * </pre>
+     *
+     * @param str  the String to check
+     * @return {@code true} if the string is {@code "true"} (case-insensitive) or {@code "1"},
+     *         {@code false} if the string is {@code "false"} (case-insensitive) or {@code "0"}
+     * @throws IllegalArgumentException if the String does not match any accepted value or is {@code null}
+     * @since 3.15.0
+     */
+    public static boolean toBooleanStrict(final String str) {
+        if ("true".equalsIgnoreCase(str) || "1".equals(str)) {
+            return true;
+        }
+        if ("false".equalsIgnoreCase(str) || "0".equals(str)) {
+            return false;
+        }
+        throw new IllegalArgumentException("The String did not match 'true', 'false', '1', or '0'");
+    }
+
+    /**
      * Converts a String to a Boolean throwing an exception if no match found.
      *
      * <pre>
