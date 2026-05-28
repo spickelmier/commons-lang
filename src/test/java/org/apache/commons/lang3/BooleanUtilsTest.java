@@ -193,6 +193,35 @@ class BooleanUtilsTest extends AbstractLangTest {
     }
 
     @Test
+    void test_toBooleanStrict_String() {
+        // null returns false
+        assertFalse(BooleanUtils.toBooleanStrict(null));
+        // empty string returns false
+        assertFalse(BooleanUtils.toBooleanStrict(""));
+        // "true" case-insensitive returns true
+        assertTrue(BooleanUtils.toBooleanStrict("true"));
+        assertTrue(BooleanUtils.toBooleanStrict("True"));
+        assertTrue(BooleanUtils.toBooleanStrict("TRUE"));
+        assertTrue(BooleanUtils.toBooleanStrict("truE"));
+        assertTrue(BooleanUtils.toBooleanStrict("tRuE"));
+        // "1" returns true
+        assertTrue(BooleanUtils.toBooleanStrict("1"));
+        // "false" case-insensitive returns false
+        assertFalse(BooleanUtils.toBooleanStrict("false"));
+        assertFalse(BooleanUtils.toBooleanStrict("False"));
+        assertFalse(BooleanUtils.toBooleanStrict("FALSE"));
+        // "0" returns false
+        assertFalse(BooleanUtils.toBooleanStrict("0"));
+        // other values return false
+        assertFalse(BooleanUtils.toBooleanStrict("yes"));
+        assertFalse(BooleanUtils.toBooleanStrict("no"));
+        assertFalse(BooleanUtils.toBooleanStrict("on"));
+        assertFalse(BooleanUtils.toBooleanStrict("off"));
+        assertFalse(BooleanUtils.toBooleanStrict("abc"));
+        assertFalse(BooleanUtils.toBooleanStrict("2"));
+    }
+
+    @Test
     void test_toBoolean_String_String_String() {
         assertTrue(BooleanUtils.toBoolean(null, null, "N"));
         assertFalse(BooleanUtils.toBoolean(null, "Y", null));

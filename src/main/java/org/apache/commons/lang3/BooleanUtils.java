@@ -516,6 +516,38 @@ public class BooleanUtils {
     }
 
     /**
+     * Converts a String to a boolean strictly using only "true" (case-insensitive)
+     * and "1" as {@code true} values.
+     *
+     * <p>Returns {@code true} if the input is "true" (case-insensitive) or "1".
+     * Returns {@code false} for all other inputs, including "false", "0", null,
+     * empty string, and any other value.</p>
+     *
+     * <pre>
+     *   BooleanUtils.toBooleanStrict(null)    = false
+     *   BooleanUtils.toBooleanStrict("")      = false
+     *   BooleanUtils.toBooleanStrict("true")  = true
+     *   BooleanUtils.toBooleanStrict("True")  = true
+     *   BooleanUtils.toBooleanStrict("TRUE")  = true
+     *   BooleanUtils.toBooleanStrict("1")     = true
+     *   BooleanUtils.toBooleanStrict("false") = false
+     *   BooleanUtils.toBooleanStrict("0")     = false
+     *   BooleanUtils.toBooleanStrict("yes")   = false
+     *   BooleanUtils.toBooleanStrict("on")    = false
+     * </pre>
+     *
+     * @param str  the String to check
+     * @return {@code true} if the input is "true" (case-insensitive) or "1", {@code false} otherwise
+     * @since 3.18.0
+     */
+    public static boolean toBooleanStrict(final String str) {
+        if (str == null) {
+            return false;
+        }
+        return "true".equalsIgnoreCase(str) || "1".equals(str);
+    }
+
+    /**
      * Converts a String to a Boolean throwing an exception if no match found.
      *
      * <pre>
