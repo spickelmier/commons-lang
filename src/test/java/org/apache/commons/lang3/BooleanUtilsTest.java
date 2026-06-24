@@ -216,6 +216,35 @@ class BooleanUtilsTest extends AbstractLangTest {
     }
 
     @Test
+    void test_toBooleanStrict() {
+        assertTrue(BooleanUtils.toBooleanStrict("true"));
+        assertTrue(BooleanUtils.toBooleanStrict("TRUE"));
+        assertTrue(BooleanUtils.toBooleanStrict("True"));
+        assertTrue(BooleanUtils.toBooleanStrict("tRuE"));
+        assertTrue(BooleanUtils.toBooleanStrict("1"));
+        assertFalse(BooleanUtils.toBooleanStrict("false"));
+        assertFalse(BooleanUtils.toBooleanStrict("FALSE"));
+        assertFalse(BooleanUtils.toBooleanStrict("False"));
+        assertFalse(BooleanUtils.toBooleanStrict("fAlSe"));
+        assertFalse(BooleanUtils.toBooleanStrict("0"));
+    }
+
+    @Test
+    void test_toBooleanStrict_noMatch() {
+        assertIllegalArgumentException(() -> BooleanUtils.toBooleanStrict("yes"));
+        assertIllegalArgumentException(() -> BooleanUtils.toBooleanStrict("no"));
+        assertIllegalArgumentException(() -> BooleanUtils.toBooleanStrict("on"));
+        assertIllegalArgumentException(() -> BooleanUtils.toBooleanStrict("off"));
+        assertIllegalArgumentException(() -> BooleanUtils.toBooleanStrict(""));
+        assertIllegalArgumentException(() -> BooleanUtils.toBooleanStrict("abc"));
+    }
+
+    @Test
+    void test_toBooleanStrict_null() {
+        assertNullPointerException(() -> BooleanUtils.toBooleanStrict(null));
+    }
+
+    @Test
     void test_toBooleanDefaultIfNull_Boolean_boolean() {
         assertTrue(BooleanUtils.toBooleanDefaultIfNull(Boolean.TRUE, true));
         assertTrue(BooleanUtils.toBooleanDefaultIfNull(Boolean.TRUE, false));
